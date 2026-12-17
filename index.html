@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightPro | Management Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #1d2d44;
+    }
+
+    .portal {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .portal-bar {
+      min-height: 56px;
+      padding: 8px 24px;
+      background-color: #0c2850;
+      color: #ffffff;
+      border-bottom: 1px solid #2b4a7a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .portal-brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .portal-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background-color: transparent;
+      color: #dce9f7;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      background-color: #1a407a;
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background-color: #1677d8;
+      color: #ffffff;
+    }
+
+    .module-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    @media (max-width: 600px) {
+      .portal-bar {
+        padding: 10px 14px;
+      }
+
+      .tab-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <header class="portal-bar">
+      <div class="portal-brand">InsightPro Portal</div>
+
+      <nav class="portal-tabs" aria-label="Management Modules">
+        <button type="button" class="tab-btn active" data-module="customer">Customer</button>
+        <button type="button" class="tab-btn" data-module="dealer">Dealer</button>
+        <button type="button" class="tab-btn" data-module="supplier">Supplier</button>
+      </nav>
+    </header>
+
+    <iframe
+      id="moduleFrame"
+      class="module-frame"
+      src="source/Customer/index.html"
+      title="Customer Management"
+    ></iframe>
+  </div>
+
+  <script>
+    // Map each tab name to its HTML file path
+    const MODULE_PAGES = {
+      customer: "source/Customer/index.html",
+      dealer: "source/Dealer/index.html",
+      supplier: "source/Supplier/index.html"
+    };
+
+    const MODULE_TITLES = {
+      customer: "Customer Management",
+      dealer: "Dealer Management",
+      supplier: "Supplier Management"
+    };
+
+    // Switch the iframe to show the selected module
+    function showModule(moduleName) {
+      if (!MODULE_PAGES[moduleName]) {
+        return;
+      }
+
+      const frame = document.getElementById("moduleFrame");
+      frame.src = MODULE_PAGES[moduleName];
+      frame.title = MODULE_TITLES[moduleName];
+
+      const buttons = document.querySelectorAll(".tab-btn");
+      for (let i = 0; i < buttons.length; i++) {
+        if (buttons[i].getAttribute("data-module") === moduleName) {
+          buttons[i].classList.add("active");
+        } else {
+          buttons[i].classList.remove("active");
+        }
+      }
+    }
+
+    // Listen for clicks on the top navigation buttons
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    for (let i = 0; i < tabButtons.length; i++) {
+      tabButtons[i].addEventListener("click", function () {
+        const moduleName = this.getAttribute("data-module");
+        showModule(moduleName);
+      });
+    }
+
+    // Listen for sidebar navigation messages sent from inside the iframe
+    window.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "insightpro-navigate") {
+        showModule(event.data.module);
+      }
+    });
+  </script>
+</body>
+</html>

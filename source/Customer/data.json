@@ -1,0 +1,448 @@
+{
+  "ranges": {
+    "30d": {
+      "label": "Last 30 Days",
+      "newLabel": "New Customers (30d)",
+      "kpis": {
+        "total": 12480,
+        "totalTrend": "\u2191 12%",
+        "active": 11230,
+        "activeTrend": "\u2191 10%",
+        "pending": 490,
+        "pendingTrend": "\u2191 3%",
+        "newCount": 760,
+        "newTrend": "\u2191 7%"
+      },
+      "overview": {
+        "active": 87,
+        "inactive": 8,
+        "pending": 5
+      },
+      "industries": [
+        {
+          "name": "Logistics",
+          "pct": 32,
+          "color": "#1b78e5"
+        },
+        {
+          "name": "Manufacturing",
+          "pct": 28,
+          "color": "#2782ea"
+        },
+        {
+          "name": "Mining",
+          "pct": 20,
+          "color": "#58a3f5"
+        },
+        {
+          "name": "Automotive",
+          "pct": 12,
+          "color": "#6cb0f8"
+        },
+        {
+          "name": "Others",
+          "pct": 8,
+          "color": "#78b8fa"
+        }
+      ],
+      "states": [
+        {
+          "name": "Maharashtra",
+          "pct": 35,
+          "count": 4368,
+          "color": "#177c90"
+        },
+        {
+          "name": "Karnataka",
+          "pct": 24,
+          "count": 2995,
+          "color": "#2295a3"
+        },
+        {
+          "name": "Gujarat",
+          "pct": 18,
+          "count": 2246,
+          "color": "#39afb4"
+        },
+        {
+          "name": "Tamil Nadu",
+          "pct": 13,
+          "count": 1622,
+          "color": "#6ec9c2"
+        },
+        {
+          "name": "Delhi NCR",
+          "pct": 5,
+          "count": 624,
+          "color": "#a8e0d9"
+        },
+        {
+          "name": "Others",
+          "pct": 5,
+          "count": 625,
+          "color": "#bbe7e1"
+        }
+      ],
+      "tickets": {
+        "open": 253,
+        "inProgress": 98,
+        "resolved": 72,
+        "closed": 35
+      }
+    },
+    "7d": {
+      "label": "Last 7 Days",
+      "newLabel": "New Customers (7d)",
+      "kpis": {
+        "total": 12480,
+        "totalTrend": "\u2191 4%",
+        "active": 11260,
+        "activeTrend": "\u2191 5%",
+        "pending": 465,
+        "pendingTrend": "\u2191 1%",
+        "newCount": 194,
+        "newTrend": "\u2191 9%"
+      },
+      "overview": {
+        "active": 88,
+        "inactive": 8,
+        "pending": 4
+      },
+      "industries": [
+        {
+          "name": "Logistics",
+          "pct": 34,
+          "color": "#1b78e5"
+        },
+        {
+          "name": "Manufacturing",
+          "pct": 27,
+          "color": "#2782ea"
+        },
+        {
+          "name": "Mining",
+          "pct": 19,
+          "color": "#58a3f5"
+        },
+        {
+          "name": "Automotive",
+          "pct": 13,
+          "color": "#6cb0f8"
+        },
+        {
+          "name": "Others",
+          "pct": 7,
+          "color": "#78b8fa"
+        }
+      ],
+      "states": [
+        {
+          "name": "Maharashtra",
+          "pct": 36,
+          "count": 4493,
+          "color": "#177c90"
+        },
+        {
+          "name": "Karnataka",
+          "pct": 23,
+          "count": 2870,
+          "color": "#2295a3"
+        },
+        {
+          "name": "Gujarat",
+          "pct": 18,
+          "count": 2246,
+          "color": "#39afb4"
+        },
+        {
+          "name": "Tamil Nadu",
+          "pct": 13,
+          "count": 1622,
+          "color": "#6ec9c2"
+        },
+        {
+          "name": "Delhi NCR",
+          "pct": 5,
+          "count": 624,
+          "color": "#a8e0d9"
+        },
+        {
+          "name": "Others",
+          "pct": 5,
+          "count": 625,
+          "color": "#bbe7e1"
+        }
+      ],
+      "tickets": {
+        "open": 142,
+        "inProgress": 54,
+        "resolved": 48,
+        "closed": 19
+      }
+    },
+    "90d": {
+      "label": "Last 90 Days",
+      "newLabel": "New Customers (90d)",
+      "kpis": {
+        "total": 12480,
+        "totalTrend": "\u2191 18%",
+        "active": 11090,
+        "activeTrend": "\u2191 14%",
+        "pending": 530,
+        "pendingTrend": "\u2191 4%",
+        "newCount": 2140,
+        "newTrend": "\u2191 11%"
+      },
+      "overview": {
+        "active": 86,
+        "inactive": 9,
+        "pending": 5
+      },
+      "industries": [
+        {
+          "name": "Logistics",
+          "pct": 31,
+          "color": "#1b78e5"
+        },
+        {
+          "name": "Manufacturing",
+          "pct": 29,
+          "color": "#2782ea"
+        },
+        {
+          "name": "Mining",
+          "pct": 21,
+          "color": "#58a3f5"
+        },
+        {
+          "name": "Automotive",
+          "pct": 11,
+          "color": "#6cb0f8"
+        },
+        {
+          "name": "Others",
+          "pct": 8,
+          "color": "#78b8fa"
+        }
+      ],
+      "states": [
+        {
+          "name": "Maharashtra",
+          "pct": 34,
+          "count": 4243,
+          "color": "#177c90"
+        },
+        {
+          "name": "Karnataka",
+          "pct": 25,
+          "count": 3120,
+          "color": "#2295a3"
+        },
+        {
+          "name": "Gujarat",
+          "pct": 18,
+          "count": 2246,
+          "color": "#39afb4"
+        },
+        {
+          "name": "Tamil Nadu",
+          "pct": 13,
+          "count": 1622,
+          "color": "#6ec9c2"
+        },
+        {
+          "name": "Delhi NCR",
+          "pct": 5,
+          "count": 624,
+          "color": "#a8e0d9"
+        },
+        {
+          "name": "Others",
+          "pct": 5,
+          "count": 625,
+          "color": "#bbe7e1"
+        }
+      ],
+      "tickets": {
+        "open": 412,
+        "inProgress": 165,
+        "resolved": 298,
+        "closed": 184
+      }
+    },
+    "1y": {
+      "label": "This Year",
+      "newLabel": "New Customers (YTD)",
+      "kpis": {
+        "total": 12480,
+        "totalTrend": "\u2191 26%",
+        "active": 11230,
+        "activeTrend": "\u2191 22%",
+        "pending": 490,
+        "pendingTrend": "\u2191 6%",
+        "newCount": 4820,
+        "newTrend": "\u2191 19%"
+      },
+      "overview": {
+        "active": 87,
+        "inactive": 8,
+        "pending": 5
+      },
+      "industries": [
+        {
+          "name": "Logistics",
+          "pct": 32,
+          "color": "#1b78e5"
+        },
+        {
+          "name": "Manufacturing",
+          "pct": 28,
+          "color": "#2782ea"
+        },
+        {
+          "name": "Mining",
+          "pct": 20,
+          "color": "#58a3f5"
+        },
+        {
+          "name": "Automotive",
+          "pct": 12,
+          "color": "#6cb0f8"
+        },
+        {
+          "name": "Others",
+          "pct": 8,
+          "color": "#78b8fa"
+        }
+      ],
+      "states": [
+        {
+          "name": "Maharashtra",
+          "pct": 35,
+          "count": 4368,
+          "color": "#177c90"
+        },
+        {
+          "name": "Karnataka",
+          "pct": 24,
+          "count": 2995,
+          "color": "#2295a3"
+        },
+        {
+          "name": "Gujarat",
+          "pct": 18,
+          "count": 2246,
+          "color": "#39afb4"
+        },
+        {
+          "name": "Tamil Nadu",
+          "pct": 13,
+          "count": 1622,
+          "color": "#6ec9c2"
+        },
+        {
+          "name": "Delhi NCR",
+          "pct": 5,
+          "count": 624,
+          "color": "#a8e0d9"
+        },
+        {
+          "name": "Others",
+          "pct": 5,
+          "count": 625,
+          "color": "#bbe7e1"
+        }
+      ],
+      "tickets": {
+        "open": 684,
+        "inProgress": 215,
+        "resolved": 1140,
+        "closed": 890
+      }
+    }
+  },
+  "customers": [
+    {
+      "uid": 1,
+      "name": "ABC Logistics Ltd.",
+      "id": "CUST-001245",
+      "industry": "Logistics",
+      "status": "Active",
+      "state": "Maharashtra",
+      "dealerId": "DLR-1042"
+    },
+    {
+      "uid": 2,
+      "name": "ABC Transport Ltd.",
+      "id": "CUST-001245",
+      "industry": "Transport",
+      "status": "Active",
+      "state": "Karnataka",
+      "dealerId": "DLR-1088"
+    },
+    {
+      "uid": 3,
+      "name": "XYZ Engines Ltd.",
+      "id": "CUST-001247",
+      "industry": "Manufacturing",
+      "status": "Active",
+      "state": "Gujarat",
+      "dealerId": "DLR-1104"
+    },
+    {
+      "uid": 4,
+      "name": "LMN Motors Fleet",
+      "id": "CUST-001248",
+      "industry": "Automotive",
+      "status": "Pending",
+      "state": "Maharashtra",
+      "dealerId": "DLR-1129"
+    }
+  ],
+  "activities": [
+    {
+      "title": "Onboarding complete - ABC Logistics Ltd.",
+      "status": "Active",
+      "statusTone": "active",
+      "time": "1h ago"
+    },
+    {
+      "title": "Support ticket resolved - XYZ Engines Ltd.",
+      "status": "Resolved",
+      "statusTone": "active",
+      "time": "2h ago"
+    },
+    {
+      "title": "Contract renewal - ABC Transport Pvt. Ltd.",
+      "status": "Completed",
+      "statusTone": "active",
+      "time": "3h ago"
+    },
+    {
+      "title": "Account approval pending - LMN Motors Fleet",
+      "status": "Pending",
+      "statusTone": "pending-amber",
+      "time": "4h ago"
+    }
+  ],
+  "alerts": [
+    {
+      "type": "warning",
+      "text": "Low Customer Activity - ABC Logistics Ltd.",
+      "time": "2h ago",
+      "unread": true
+    },
+    {
+      "type": "info",
+      "text": "Customer Document Verification Pending - LMN Motors Fleet",
+      "time": "3h ago",
+      "unread": true
+    },
+    {
+      "type": "success",
+      "text": "Customer Feedback Received - ABC Transport",
+      "time": "4h ago",
+      "unread": true
+    }
+  ]
+}

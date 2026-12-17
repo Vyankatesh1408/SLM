@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightPro - Dealer Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>InsightPro</h2>
+        <p>Management Portal</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="../Customer/index.html" class="nav-link" data-module="customer">Customer Management</a>
+        <a href="../Dealer/index.html" class="nav-link active" data-module="dealer">Dealer Management</a>
+        <a href="../Supplier/index.html" class="nav-link" data-module="supplier">Supplier Management</a>
+      </nav>
+    </aside>
+
+    <!-- Main Page Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Dealer Management</h1>
+          <p class="subtitle">Add, view, edit, and manage dealer records</p>
+        </div>
+        <button type="button" id="addDealerBtn" class="btn btn-primary">+ Add Dealer</button>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary-row">
+        <div class="summary-card">
+          <span class="summary-label">Total Dealers</span>
+          <strong class="summary-value" id="totalCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Active Dealers</span>
+          <strong class="summary-value" id="activeCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Pending Dealers</span>
+          <strong class="summary-value" id="pendingCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Inactive Dealers</span>
+          <strong class="summary-value" id="inactiveCount">0</strong>
+        </div>
+      </section>
+
+      <!-- Dealers Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Dealer List</h2>
+            <span class="record-count" id="recordCount">0 records</span>
+          </div>
+          <div class="table-toolbar">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search by ID, name, city, or email...">
+            <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-small">Reset</button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dealer ID</th>
+                <th>Dealer Name</th>
+                <th>Dealer Type</th>
+                <th>Location</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dealerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Dealer Modal -->
+  <div class="modal-backdrop" id="formModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="formModalTitle">Add Dealer</h3>
+        <button type="button" class="close-btn" id="closeFormBtn">&times;</button>
+      </div>
+
+      <form id="dealerForm">
+        <input type="hidden" id="editingIndex">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dealerId">Dealer ID *</label>
+            <input type="text" id="dealerId" placeholder="DLR-1005" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dealerName">Dealer Name *</label>
+            <input type="text" id="dealerName" placeholder="Enter dealer name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dealerType">Dealer Type *</label>
+            <select id="dealerType" required>
+              <option value="Authorised Service">Authorised Service</option>
+              <option value="Independent Partner">Independent Partner</option>
+              <option value="Regional Distributor">Regional Distributor</option>
+              <option value="Franchisee">Franchisee</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dealerStatus">Status *</label>
+            <select id="dealerStatus" required>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dealerState">State *</label>
+            <select id="dealerState" required>
+              <option value="">Select state</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dealerCity">City *</label>
+            <select id="dealerCity" disabled required>
+              <option value="">Select state first</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="dealerEmail">Email Address *</label>
+            <input type="email" id="dealerEmail" placeholder="dealer@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Dealer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Dealer Details Modal -->
+  <div class="modal-backdrop" id="viewModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Dealer Details</h3>
+        <button type="button" class="close-btn" id="closeViewBtn">&times;</button>
+      </div>
+      <div id="viewModalBody"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="doneViewBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Status Message -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

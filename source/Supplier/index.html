@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightPro - Supplier Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>InsightPro</h2>
+        <p>Management Portal</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="../Customer/index.html" class="nav-link" data-module="customer">Customer Management</a>
+        <a href="../Dealer/index.html" class="nav-link" data-module="dealer">Dealer Management</a>
+        <a href="../Supplier/index.html" class="nav-link active" data-module="supplier">Supplier Management</a>
+      </nav>
+    </aside>
+
+    <!-- Main Page Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Supplier Management</h1>
+          <p class="subtitle">Add, view, edit, and manage supplier records</p>
+        </div>
+        <button type="button" id="addSupplierBtn" class="btn btn-primary">+ Add Supplier</button>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary-row">
+        <div class="summary-card">
+          <span class="summary-label">Total Suppliers</span>
+          <strong class="summary-value" id="totalCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Active Suppliers</span>
+          <strong class="summary-value" id="activeCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Pending Approval</span>
+          <strong class="summary-value" id="pendingCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Inactive Suppliers</span>
+          <strong class="summary-value" id="inactiveCount">0</strong>
+        </div>
+      </section>
+
+      <!-- Suppliers Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Supplier List</h2>
+            <span class="record-count" id="recordCount">0 records</span>
+          </div>
+          <div class="table-toolbar">
+            <input type="search" id="searchInput" class="search-input" placeholder="Search by ID, name, category, or city...">
+            <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending Approval">Pending Approval</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-small">Reset</button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Supplier ID</th>
+                <th>Supplier Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="supplierTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Supplier Modal -->
+  <div class="modal-backdrop" id="formModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="formModalTitle">Add Supplier</h3>
+        <button type="button" class="close-btn" id="closeFormBtn">&times;</button>
+      </div>
+
+      <form id="supplierForm">
+        <input type="hidden" id="editingIndex">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="supplierId">Supplier ID *</label>
+            <input type="text" id="supplierId" placeholder="SUP-1006" required>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierName">Supplier Name *</label>
+            <input type="text" id="supplierName" placeholder="e.g. ABC Components Pvt. Ltd." required>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierCategory">Category *</label>
+            <select id="supplierCategory" required>
+              <option value="">Select category</option>
+              <option value="Parts & Components">Parts &amp; Components</option>
+              <option value="Raw Materials">Raw Materials</option>
+              <option value="Logistics">Logistics</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Services">Services</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierStatus">Status *</label>
+            <select id="supplierStatus" required>
+              <option value="Pending Approval">Pending Approval</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierState">State *</label>
+            <select id="supplierState" required>
+              <option value="">Select state</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierCity">City *</label>
+            <select id="supplierCity" disabled required>
+              <option value="">Select state first</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="supplierContact">Contact Person</label>
+            <input type="text" id="supplierContact" placeholder="Contact person name">
+          </div>
+
+          <div class="form-group">
+            <label for="supplierPhone">Phone Number</label>
+            <input type="tel" id="supplierPhone" placeholder="+91 98765 43210">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="supplierEmail">Email Address *</label>
+            <input type="email" id="supplierEmail" placeholder="supplier@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Supplier Details Modal -->
+  <div class="modal-backdrop" id="viewModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Supplier Details</h3>
+        <button type="button" class="close-btn" id="closeViewBtn">&times;</button>
+      </div>
+      <div id="viewModalBody"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="doneViewBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Status Message -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

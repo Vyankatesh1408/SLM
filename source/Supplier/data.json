@@ -1,0 +1,116 @@
+{
+  "kpis": {
+    "totalSuppliers": 45,
+    "activeSuppliers": 42,
+    "pendingApproval": 3,
+    "onTimeDelivery": 98
+  },
+  "performance": {
+    "overall": 92,
+    "onTimeDelivery": 92,
+    "qualityScore": 95,
+    "costPerformance": 93,
+    "orderFulfilment": 90
+  },
+  "suppliers": [
+    {
+      "name": "MetroTech Components",
+      "supplierId": "SUP-1001",
+      "category": "Parts & Components",
+      "state": "Maharashtra",
+      "city": "Pune",
+      "email": "vendor.metrotech@example.com",
+      "contactPerson": "Amit Shah",
+      "phone": "+91 98765 10001",
+      "status": "Active",
+      "score": 98
+    },
+    {
+      "name": "Sterling Power Systems",
+      "supplierId": "SUP-1002",
+      "category": "Raw Materials",
+      "state": "Maharashtra",
+      "city": "Mumbai",
+      "email": "orders.sterling@example.com",
+      "contactPerson": "Neha Patil",
+      "phone": "+91 98765 10002",
+      "status": "Active",
+      "score": 96
+    },
+    {
+      "name": "ShieldLine Services",
+      "supplierId": "SUP-1003",
+      "category": "Services",
+      "state": "Karnataka",
+      "city": "Bengaluru",
+      "email": "support.shieldline@example.com",
+      "contactPerson": "Rahul Rao",
+      "phone": "+91 98765 10003",
+      "status": "Active",
+      "score": 94
+    },
+    {
+      "name": "Vanguard Engines Pvt. Ltd.",
+      "supplierId": "SUP-1004",
+      "category": "Equipment",
+      "state": "Maharashtra",
+      "city": "Pune",
+      "email": "sales.vanguard@example.com",
+      "contactPerson": "Kiran Deshmukh",
+      "phone": "+91 98765 10004",
+      "status": "Active",
+      "score": 92
+    },
+    {
+      "name": "Delta Drive Parts",
+      "supplierId": "SUP-1005",
+      "category": "Parts & Components",
+      "state": "Tamil Nadu",
+      "city": "Chennai",
+      "email": "contact.deltadrive@example.com",
+      "contactPerson": "Priya Iyer",
+      "phone": "+91 98765 10005",
+      "status": "Active",
+      "score": 90
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "poNumber": "PO-10458",
+      "supplier": "MetroTech Components",
+      "partName": "Fuel Injector",
+      "orderDate": "18 Nov 2025",
+      "status": "Delivered"
+    },
+    {
+      "poNumber": "PO-10457",
+      "supplier": "Sterling Power Systems",
+      "partName": "Engine Filter",
+      "orderDate": "17 Nov 2025",
+      "status": "In Transit"
+    },
+    {
+      "poNumber": "PO-10456",
+      "supplier": "ShieldLine Services",
+      "partName": "Oil Filter",
+      "orderDate": "15 Nov 2025",
+      "status": "Confirmed"
+    }
+  ],
+  "alerts": [
+    {
+      "type": "delivery",
+      "title": "Delivery Delayed \u2013 Sterling Power Systems",
+      "description": "Shipment is delayed by 2 days.",
+      "priority": "High",
+      "age": "2h ago"
+    },
+    {
+      "type": "quality",
+      "title": "Quality Issue \u2013 ShieldLine Services",
+      "description": "5% parts rejected in last batch.",
+      "priority": "Medium",
+      "age": "4h ago"
+    }
+  ]
+}

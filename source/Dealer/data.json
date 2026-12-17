@@ -1,0 +1,78 @@
+{
+  "range": "30d",
+  "kpis": {
+    "totalDealers": 842,
+    "activeDealers": 760,
+    "serviceSLA": "94.2%",
+    "revenue": "₹42.8M"
+  },
+  "dealerStatus": {
+    "active": 92,
+    "inactive": 6,
+    "pending": 2
+  },
+  "dealerTypes": [
+    {
+      "name": "Authorised Service",
+      "percentage": 42
+    },
+    {
+      "name": "Independent Partner",
+      "percentage": 28
+    },
+    {
+      "name": "Regional Distributor",
+      "percentage": 18
+    },
+    {
+      "name": "Franchisee",
+      "percentage": 12
+    }
+  ],
+  "regions": [
+    {
+      "name": "Maharashtra",
+      "percentage": 35
+    },
+    {
+      "name": "Karnataka",
+      "percentage": 30
+    },
+    {
+      "name": "Gujarat",
+      "percentage": 20
+    },
+    {
+      "name": "Tamil Nadu",
+      "percentage": 10
+    },
+    {
+      "name": "Delhi NCR",
+      "percentage": 5
+    }
+  ],
+  "tickets": {
+    "open": 184,
+    "inProgress": 62,
+    "resolved": 98,
+    "closed": 24
+  },
+  "alerts": [
+    {
+      "type": "warning",
+      "message": "SLA Warning: Overdue Service Ticket RTK-7421 - Sterling Power Systems",
+      "time": "2h ago"
+    },
+    {
+      "type": "danger",
+      "message": "Compliance Review Required - 3 Regional Dealers",
+      "time": "3h ago"
+    },
+    {
+      "type": "success",
+      "message": "Quarterly Performance Milestone Met - 142 Dealers",
+      "time": "5h ago"
+    }
+  ],
+  "dealers": []
+}
